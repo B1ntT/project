@@ -275,3 +275,19 @@ from src.generators import card_number_generator, filter_by_currency, transactio
 ```
 
 `filter_by_currency(transactions, "USD")` возвращает итератор по транзакциям с нужной валютой, `transaction_descriptions(transactions)` по очереди отдаёт описания, а `card_number_generator(1, 5)` формирует номера карт в формате `0000 0000 0000 0001`.
+
+---
+
+## Декоратор log
+
+Модуль `src.decorators` содержит декоратор `log`.
+
+```python
+from src.decorators import log
+
+@log(filename="mylog.txt")
+def add(first: int, second: int) -> int:
+    return first + second
+```
+
+Без аргумента `filename` сообщение выводится в консоль. При успешном выполнении пишется `<имя функции> ok`, при ошибке пишутся имя функции, ошибка и входные аргументы.
