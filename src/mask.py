@@ -1,16 +1,23 @@
-def get_mask_card_number(card_number: str) -> str:
-    """Маскирует номер карты.
+from src.logging_config import get_logger
 
-    Принимает строку из 16 цифр.
-    Возвращает строку в формате: XXXX XX** **** XXXX
-    """
+logger = get_logger("masks")
+
+
+def get_mask_card_number(card_number: str) -> str:
+    if not isinstance(card_number, str) or not card_number.isdigit():
+        logger.error("Некорректный номер карты: %r", card_number)
+    elif len(card_number) != 16:
+        logger.error("Неверная длина номера карты: %s", len(card_number))
+    else:
+        logger.debug("Маскирование карты")
     return f"{card_number[:4]} {card_number[4:6]}** **** {card_number[-4:]}"
 
 
 def get_mask_account(account_number: str) -> str:
-    """Маскирует номер счета.
-
-    Принимает строку (длиной не менее 4 символов).
-    Возвращает строку в формате: **XXXX (только последние 4 цифры)
-    """
+    if not isinstance(account_number, str) or not account_number.isdigit():
+        logger.error("Некорректный номер счета: %r", account_number)
+    elif len(account_number) < 4:
+        logger.error("Слишком короткий номер счета: %s", account_number)
+    else:
+        logger.debug("Маскирование счета")
     return f"**{account_number[-4:]}"
