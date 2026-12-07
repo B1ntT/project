@@ -3,7 +3,6 @@ import pytest
 
 @pytest.fixture
 def operations() -> list[dict]:
-    """Набор банковских операций для тестов фильтрации и сортировки."""
     return [
         {
             "id": 41428829,
