@@ -109,3 +109,37 @@ def test_category_str(product: Product) -> None:
     Category.product_count = 0
     category = Category("Electronics", "Devices", [product])
     assert str(category) == "Electronics, количество продуктов: 5 шт."
+
+
+def test_smartphone_inheritance() -> None:
+    from src.products import Smartphone
+
+    phone = Smartphone("Phone", "Smartphone", 1000, 2, 95.0, "X", 128, "Black")
+    assert isinstance(phone, Product)
+    assert phone.model == "X"
+    assert phone.memory == 128
+
+
+def test_lawn_grass_inheritance() -> None:
+    from src.products import LawnGrass
+
+    grass = LawnGrass("Grass", "Lawn", 500, 10, "Россия", "10 дней", "Зеленый")
+    assert isinstance(grass, Product)
+    assert grass.country == "Россия"
+
+
+def test_different_product_types_cannot_be_added() -> None:
+    from src.products import LawnGrass
+
+    phone = Product("Phone", "Smartphone", 1000, 2)
+    grass = LawnGrass("Grass", "Lawn", 500, 10, "Россия", "10 дней", "Зеленый")
+    with pytest.raises(TypeError):
+        phone + grass
+
+
+def test_category_rejects_non_product() -> None:
+    Category.category_count = 0
+    Category.product_count = 0
+    category = Category("Electronics", "Devices", [])
+    with pytest.raises(TypeError):
+        category.add_product("not a product")

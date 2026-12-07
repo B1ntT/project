@@ -13,6 +13,8 @@ class Product:
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
     def __add__(self, other: "Product") -> float:
+        if type(self) is not type(other):
+            raise TypeError("Нельзя складывать разные типы товаров")
         return self.price * self.quantity + other.price * other.quantity
 
     @property
@@ -68,6 +70,8 @@ class Category:
         Category.product_count += len(products)
 
     def add_product(self, product: Product) -> None:
+        if not isinstance(product, Product):
+            raise TypeError("В категорию можно добавлять только продукты")
         self.__products.append(product)
         Category.product_count += 1
 
@@ -97,3 +101,43 @@ def load_categories(path: str) -> list[Category]:
             )
         )
     return result
+
+
+class Smartphone(Product):
+    """Смартфон."""
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: float,
+        model: str,
+        memory: int,
+        color: str,
+    ) -> None:
+        super().__init__(name, description, price, quantity)
+        self.efficiency = efficiency
+        self.model = model
+        self.memory = memory
+        self.color = color
+
+
+class LawnGrass(Product):
+    """Трава газонная."""
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: str,
+        color: str,
+    ) -> None:
+        super().__init__(name, description, price, quantity)
+        self.country = country
+        self.germination_period = germination_period
+        self.color = color
