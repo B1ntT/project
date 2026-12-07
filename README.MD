@@ -263,3 +263,15 @@ flake8 src tests
 mypy src
 isort --check-only src tests
 ```
+
+---
+
+## Генераторы
+
+Модуль `src.generators` содержит функции для ленивой обработки списка транзакций.
+
+```python
+from src.generators import card_number_generator, filter_by_currency, transaction_descriptions
+```
+
+`filter_by_currency(transactions, "USD")` возвращает итератор по транзакциям с нужной валютой, `transaction_descriptions(transactions)` по очереди отдаёт описания, а `card_number_generator(1, 5)` формирует номера карт в формате `0000 0000 0000 0001`.
