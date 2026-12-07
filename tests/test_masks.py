@@ -40,3 +40,16 @@ def test_card_and_account_masks_are_different() -> None:
     assert card_mask != account_mask
     assert "*" in card_mask
     assert "*" in account_mask
+
+
+def test_invalid_card_and_account_are_logged() -> None:
+    from src.logging_config import get_logger
+
+    logger = get_logger("masks")
+    get_mask_card_number("abc")
+    get_mask_account("12")
+    for handler in logger.handlers:
+        handler.flush()
+    text = open("logs/masks.log", encoding="utf-8").read()
+    assert "ERROR" in text
+    assert "Неверная длина" in text or "Некорректный" in text
