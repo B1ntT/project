@@ -4,7 +4,6 @@ from src.mask import get_mask_account, get_mask_card_number
 
 
 def mask_account_card(card_or_account: str) -> str:
-    """Маскирует номер карты или банковского счёта вместе с названием."""
 
     name, number = card_or_account.rsplit(" ", 1)
 
@@ -17,7 +16,6 @@ def mask_account_card(card_or_account: str) -> str:
 
 
 def get_date(date_string: str) -> str:
-    """Преобразует дату из ISO-формата в формат ДД.ММ.ГГГГ."""
 
     date = datetime.strptime(date_string, "%Y-%m-%dT%H:%M:%S.%f")
     return date.strftime("%d.%m.%Y")
