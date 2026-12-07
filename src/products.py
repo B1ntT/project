@@ -9,6 +9,12 @@ class Product:
         self.__price = price
         self.quantity = quantity
 
+    def __str__(self) -> str:
+        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
+    def __add__(self, other: "Product") -> float:
+        return self.price * self.quantity + other.price * other.quantity
+
     @property
     def price(self) -> float:
         return self.__price
@@ -65,12 +71,13 @@ class Category:
         self.__products.append(product)
         Category.product_count += 1
 
+    def __str__(self) -> str:
+        total = sum(item.quantity for item in self.__products)
+        return f"{self.name}, количество продуктов: {total} шт."
+
     @property
     def products(self) -> str:
-        return "\n".join(
-            f"{item.name}, {item.price} руб. Остаток: {item.quantity} шт."
-            for item in self.__products
-        )
+        return "\n".join(str(item) for item in self.__products)
 
 
 def load_categories(path: str) -> list[Category]:

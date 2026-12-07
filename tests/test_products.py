@@ -93,3 +93,19 @@ def test_load_categories(tmp_path) -> None:
     categories = load_categories(str(path))
     assert len(categories) == 1
     assert "Phone" in categories[0].products
+
+
+def test_product_str(product: Product) -> None:
+    assert str(product) == "Phone, 1000.0 руб. Остаток: 5 шт."
+
+
+def test_product_add(product: Product) -> None:
+    other = Product("TV", "Screen", 200.0, 2)
+    assert product + other == 5400.0
+
+
+def test_category_str(product: Product) -> None:
+    Category.category_count = 0
+    Category.product_count = 0
+    category = Category("Electronics", "Devices", [product])
+    assert str(category) == "Electronics, количество продуктов: 5 шт."
