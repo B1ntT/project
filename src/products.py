@@ -20,6 +20,10 @@ class BaseProduct(ABC):
     def __init__(
         self, name: str, description: str, price: float, quantity: int
     ) -> None:
+        if quantity <= 0:
+            raise ValueError(
+                "Товар с нулевым количеством не может быть добавлен"
+            )
         self.name = name
         self.description = description
         self.__price = price
@@ -102,6 +106,15 @@ class Category:
     def __str__(self) -> str:
         total = sum(item.quantity for item in self.__products)
         return f"{self.name}, количество продуктов: {total} шт."
+
+    @property
+    def average_price(self) -> float:
+        try:
+            return sum(item.price for item in self.__products) / len(
+                self.__products
+            )
+        except ZeroDivisionError:
+            return 0.0
 
     @property
     def products(self) -> str:

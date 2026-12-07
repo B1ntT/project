@@ -159,3 +159,22 @@ def test_logging_mixin_prints_creation(capsys) -> None:
 
 def test_product_repr(product: Product) -> None:
     assert repr(product) == "Product('Phone', 1000.0)"
+
+
+def test_zero_quantity_raises() -> None:
+    with pytest.raises(ValueError, match="нулевым количеством"):
+        Product("Empty", "No stock", 10, 0)
+
+
+def test_average_price_empty_category() -> None:
+    Category.category_count = 0
+    Category.product_count = 0
+    category = Category("Empty", "", [])
+    assert category.average_price == 0.0
+
+
+def test_average_price(product: Product) -> None:
+    Category.category_count = 0
+    Category.product_count = 0
+    category = Category("Devices", "", [product, Product("TV", "", 500, 1)])
+    assert category.average_price == 750.0
