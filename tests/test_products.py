@@ -143,3 +143,19 @@ def test_category_rejects_non_product() -> None:
     category = Category("Electronics", "Devices", [])
     with pytest.raises(TypeError):
         category.add_product("not a product")
+
+
+def test_abstract_base_product() -> None:
+    from src.products import BaseProduct
+
+    with pytest.raises(TypeError):
+        BaseProduct("Name", "Description", 1, 1)
+
+
+def test_logging_mixin_prints_creation(capsys) -> None:
+    Product("Test", "Description", 10, 2)
+    assert "Product('Test', 'Description', 10, 2)" in capsys.readouterr().out
+
+
+def test_product_repr(product: Product) -> None:
+    assert repr(product) == "Product('Phone', 1000.0)"

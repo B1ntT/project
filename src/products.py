@@ -1,5 +1,21 @@
-class Product:
-    """Товар интернет-магазина."""
+from abc import ABC, abstractmethod
+
+
+class LoggingMixin:
+    """Печатает информацию о создании объекта."""
+
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        print(f"{self.__class__.__name__}{args}")
+        super().__init__(*args, **kwargs)
+
+    def __repr__(self) -> str:
+        name = getattr(self, "name", "")
+        price = getattr(self, "price", 0)
+        return f"{self.__class__.__name__}({name!r}, {price!r})"
+
+
+class BaseProduct(ABC):
+    """Базовый абстрактный класс продукта."""
 
     def __init__(
         self, name: str, description: str, price: float, quantity: int
@@ -8,14 +24,6 @@ class Product:
         self.description = description
         self.__price = price
         self.quantity = quantity
-
-    def __str__(self) -> str:
-        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
-
-    def __add__(self, other: "Product") -> float:
-        if type(self) is not type(other):
-            raise TypeError("Нельзя складывать разные типы товаров")
-        return self.price * self.quantity + other.price * other.quantity
 
     @property
     def price(self) -> float:
@@ -27,6 +35,22 @@ class Product:
             print("Цена не должна быть нулевая или отрицательная")
             return
         self.__price = value
+
+    @abstractmethod
+    def __str__(self) -> str:
+        raise NotImplementedError
+
+
+class Product(LoggingMixin, BaseProduct):
+    """Товар интернет-магазина."""
+
+    def __str__(self) -> str:
+        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
+    def __add__(self, other: "Product") -> float:
+        if type(self) is not type(other):
+            raise TypeError("Нельзя складывать разные типы товаров")
+        return self.price * self.quantity + other.price * other.quantity
 
     @classmethod
     def new_product(
@@ -84,25 +108,6 @@ class Category:
         return "\n".join(str(item) for item in self.__products)
 
 
-def load_categories(path: str) -> list[Category]:
-    from src.utils import read_json_file
-
-    result = []
-    for item in read_json_file(path):
-        products = [
-            Product.new_product(product)
-            for product in item.get("products", [])
-        ]
-        result.append(
-            Category(
-                item.get("name", ""),
-                item.get("description", ""),
-                products,
-            )
-        )
-    return result
-
-
 class Smartphone(Product):
     """Смартфон."""
 
@@ -141,3 +146,22 @@ class LawnGrass(Product):
         self.country = country
         self.germination_period = germination_period
         self.color = color
+
+
+def load_categories(path: str) -> list[Category]:
+    from src.utils import read_json_file
+
+    result = []
+    for item in read_json_file(path):
+        products = [
+            Product.new_product(product)
+            for product in item.get("products", [])
+        ]
+        result.append(
+            Category(
+                item.get("name", ""),
+                item.get("description", ""),
+                products,
+            )
+        )
+    return result
