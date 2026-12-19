@@ -6,7 +6,7 @@
 
 ## Ссылки
 
-- **Дневник трудоустройства (Google Таблица):** https://docs.google.com/spreadsheets/d/1u1MvC2ZwNq7JVx-kHtjMMo50PLw-ey9VGDWcD99FWcg/edit?usp=sharing
+- **Дневник трудоустройства (Google Таблица):** https://docs.google.com/spreadsheets/d/1ZFEBlr6L0pvebgbwhslNpURZMCmrwyXV1kICX8iSU0g/edit?usp=sharing
 - **Репозиторий портфолио:** https://github.com/B1ntT/project
 - **Курсовая №1 — анализ банковских операций:** https://github.com/B1ntT/project/tree/coursework-bank-operations
 - **Курсовая №2 — трекер самолётов:** https://github.com/B1ntT/project/tree/coursework-air-tracker
@@ -19,7 +19,7 @@
 | Курсовая №1 «Приложение для анализа банковских операций» | CLI-приложение: чтение Excel-выгрузки, главная страница с картами, топ-5 операций, курсами валют и ценами акций, простой поиск, отчёт «Траты по категории» за три месяца с сохранением в JSON; 12 тестов pytest; flake8, mypy, isort без ошибок | Python, pandas, requests, openpyxl, pytest, flake8, mypy, isort | https://github.com/B1ntT/project/tree/coursework-bank-operations |
 | Курсовая №2 «Трекер самолётов» | Интеграция с Nominatim и OpenSky Network: абстрактный API-клиент, модель `Aeroplane` с валидацией и сравнением, хранилище `JSONSaver`, CLI с топом по высоте и фильтром по стране регистрации; 7 тестов pytest; линтеры без ошибок | Python, requests, dataclasses, ABC, JSON, pytest, flake8, mypy, isort | https://github.com/B1ntT/project/tree/coursework-air-tracker |
 | Домашние работы Python (10.1–21.2) | Отдельные ветки и Pull Request: маскирование данных, генераторы, чтение CSV/Excel, поиск и статистика, декораторы, логирование, тестирование, PostgreSQL | Python, pytest, Git, GitHub Pull Request, SQL | https://github.com/B1ntT/project/pulls |
-| Дневник трудоустройства | 12 вкладок Career Track: карьерный план, источники возможностей, ИИ-инструменты, резюме, самопрезентация, воронка из 30 откликов, подготовка к собеседованиям, 5 тестовых заданий, 10 профессиональных контактов, мероприятия | Google Таблицы | https://docs.google.com/spreadsheets/d/1u1MvC2ZwNq7JVx-kHtjMMo50PLw-ey9VGDWcD99FWcg/edit?usp=sharing |
+| Дневник трудоустройства | 12 вкладок Career Track: карьерный план, источники возможностей, ИИ-инструменты, резюме, самопрезентация, воронка из 30 откликов, подготовка к собеседованиям, 5 тестовых заданий, 10 профессиональных контактов, мероприятия | Google Таблицы | https://docs.google.com/spreadsheets/d/1ZFEBlr6L0pvebgbwhslNpURZMCmrwyXV1kICX8iSU0g/edit?usp=sharing |
 
 **Ключевые навыки:** Python, pandas, pytest, Git, SQL/PostgreSQL, ООП, REST API, requests, Django (основы), Docker (основы), flake8, mypy, isort, работа с ветками и Pull Request.
 
@@ -91,4 +91,4 @@
 | 19.12.2026 | Skyeng Career Track | Тестовые задания | Собрал 5 тестовых заданий, оценил готовность и дефициты навыков | База и рефлексия заполнены |
 | 19.12.2026 | Google Диск / Skyeng | Аттестация | Подготовил дневник, портфолио, сценарий скринкаста и заявку проекта | Готово к записи скринкаста |
 
-Полная версия: https://docs.google.com/spreadsheets/d/1u1MvC2ZwNq7JVx-kHtjMMo50PLw-ey9VGDWcD99FWcg/edit?usp=sharing
+Полная версия: https://docs.google.com/spreadsheets/d/1ZFEBlr6L0pvebgbwhslNpURZMCmrwyXV1kICX8iSU0g/edit?usp=sharing
