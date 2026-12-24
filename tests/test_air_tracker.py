@@ -122,3 +122,66 @@ def test_collect_and_top(tmp_path: Path) -> None:
     assert len(planes) == 2
     assert top_by_altitude(planes, 1)[0].callsign == "BAW1"
     assert output.exists()
+
+
+def test_malformed_bounding_box() -> None:
+    for payload in (
+        [],
+        [{}],
+        [{"boundingbox": []}],
+        [{"boundingbox": ["1", "2", "3"]}],
+        [{"boundingbox": ["1", "2", "3", "bad"]}],
+        "bad",
+        {"boundingbox": ["1", "2", "3", "4"]},
+    ):
+        session = FakeSession([FakeResponse(payload)])
+        with pytest.raises(ExternalAPIError):
+            OpenSkyAPI(session=session).get_bounding_box("Spain")
+
+
+def test_malformed_opensky_response() -> None:
+    session = FakeSession(
+        [
+            FakeResponse([{"boundingbox": ["1", "2", "3", "4"]}]),
+            FakeResponse(["bad"]),
+        ]
+    )
+    with pytest.raises(ExternalAPIError):
+        OpenSkyAPI(session=session).get_aeroplanes("Spain")
+    session = FakeSession(
+        [
+            FakeResponse([{"boundingbox": ["1", "2", "3", "4"]}]),
+            FakeResponse({"states": "bad"}),
+        ]
+    )
+    with pytest.raises(ExternalAPIError):
+        OpenSkyAPI(session=session).get_aeroplanes("Spain")
+    session = FakeSession(
+        [
+            FakeResponse([{"boundingbox": ["1", "2", "3", "4"]}]),
+            FakeResponse({"states": [sample_state(), "junk", None]}),
+        ]
+    )
+    assert OpenSkyAPI(session=session).get_aeroplanes("Spain") == [sample_state()]
+    session = FakeSession(
+        [
+            FakeResponse([{"boundingbox": ["1", "2", "3", "4"]}]),
+            FakeResponse({"states": None}),
+        ]
+    )
+    assert OpenSkyAPI(session=session).get_aeroplanes("Spain") == []
+
+
+def test_cast_to_object_list_skips_invalid_rows() -> None:
+    states = [
+        sample_state(),
+        ["bad"],
+        ["x", "A", "Country", 0, 0, 0, 0, 1000, False, "abc"],
+        ["y", "B", "Country", 0, 0, 0, 0, -10, False, 100],
+        [None, "C", "Country", 0, 0, 0, 0, 100, False, 100],
+        ["z", "D", "Country", 0, 0, 0, 0, float("nan"), False, 100],
+    ]
+    objects = Aeroplane.cast_to_object_list(states)
+    assert len(objects) == 1
+    assert objects[0].callsign == "UAL1621"
+    assert Aeroplane.cast_to_object_list("bad") == []  # type: ignore[arg-type]

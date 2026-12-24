@@ -1,5 +1,6 @@
 """Модель самолета."""
 
+import math
 from dataclasses import asdict, dataclass
 from functools import total_ordering
 from typing import Any
@@ -26,6 +27,8 @@ class Aeroplane:
             raise ValueError("Скорость не может быть отрицательной")
         if self.altitude < 0:
             raise ValueError("Высота не может быть отрицательной")
+        if not math.isfinite(self.velocity) or not math.isfinite(self.altitude):
+            raise ValueError("Скорость и высота должны быть конечными числами")
 
     def __lt__(self, other: object) -> bool:
         if not isinstance(other, Aeroplane):
@@ -41,22 +44,42 @@ class Aeroplane:
 
     @classmethod
     def cast_to_object_list(cls, states: list[list[Any]]) -> list["Aeroplane"]:
+        if not isinstance(states, (list, tuple)):
+            return []
         result = []
         for state in states:
-            if len(state) < 10:
+            if not isinstance(state, (list, tuple)) or len(state) < 10:
                 continue
-            callsign = str(state[1] or "").strip() or str(state[0])
+            icao24 = str(state[0] or "").strip()
+            if not icao24:
+                continue
+            callsign = str(state[1] or "").strip() or icao24
+            origin_country = str(state[2] or "Unknown").strip() or "Unknown"
             altitude = (
                 state[7] if state[7] is not None else (state[13] if len(state) > 13 else None)
             )
-            result.append(
-                cls(
-                    icao24=str(state[0]),
+            try:
+                velocity = float(state[9] or 0.0)
+                altitude_value = float(altitude or 0.0)
+            except (TypeError, ValueError):
+                continue
+            if (
+                not math.isfinite(velocity)
+                or not math.isfinite(altitude_value)
+                or velocity < 0
+                or altitude_value < 0
+            ):
+                continue
+            try:
+                aeroplane = cls(
+                    icao24=icao24,
                     callsign=callsign,
-                    origin_country=str(state[2] or "Unknown"),
-                    velocity=float(state[9] or 0.0),
-                    altitude=float(altitude or 0.0),
+                    origin_country=origin_country,
+                    velocity=velocity,
+                    altitude=altitude_value,
                     on_ground=bool(state[8]),
                 )
-            )
+            except (TypeError, ValueError):
+                continue
+            result.append(aeroplane)
         return result
